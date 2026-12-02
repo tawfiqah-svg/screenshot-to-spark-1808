@@ -24,8 +24,8 @@ function Contact() {
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <div className="rounded-lg bg-ink p-8 text-ink-foreground">
             <CalendarDays className="size-8 text-cta" />
-            <h2 className="mt-6 text-3xl font-black uppercase">Book an IRL consultation</h2>
-            <p className="mt-3 opacity-80">Choose from 4 of our Studios for a 1 hour in-person consultation.</p>
+            <h2 className="mt-6 text-3xl font-black uppercase">Book an in-person consultation</h2>
+            <p className="mt-3 opacity-80">Choose from 4 of our private Studios for a 1-hour consultation.</p>
             <iframe
               src={consultationBooking?.url ?? "https://reformdpersonaltraining.setmore.com"}
               title="Book an in-person consultation with ReFormd"
