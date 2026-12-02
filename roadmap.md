@@ -1,4 +1,5 @@
 # Requested site updates
+- [x] Replace WhatsApp handoff with saved contact enquiries and verify a real submission.
 - [x] Connect the contact form to the confirmed WhatsApp number and verify the pre-filled details on desktop and mobile.
 - [x] Update Contact to the main Setmore booking page for in-person consultations at four Studios.
 - [x] Standardise branded Studio capitalisation and verify Contact on desktop and mobile.

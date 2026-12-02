@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { CalendarDays, MessageCircle } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { CalendarDays, MessageCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,7 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SectionHeader, seo } from "@/components/site/Layout";
 import { consultationBooking, faqs } from "@/data/site";
-import { contactWhatsAppUrl } from "@/lib/contact-whatsapp";
+import { contactSchema } from "@/lib/contact-schema";
+import { submitContactEnquiry } from "@/lib/contact.functions";
 
 export const Route = createFileRoute("/contact")({
   head: () => seo("Contact & FAQ", "Book a free in-person consultation at one of four ReFormd Studios, send us your details, or read answers to common questions about training with us."),
@@ -17,6 +19,9 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const submitEnquiry = useServerFn(submitContactEnquiry);
   return (
     <>
       <section className="mx-auto max-w-7xl px-5 py-20">
@@ -37,29 +42,40 @@ function Contact() {
             <MessageCircle className="size-8 text-cta" />
             <p className="mt-6 text-xs font-bold uppercase tracking-widest text-muted-foreground">Option 2</p>
             <h2 className="mt-1 text-3xl font-black uppercase">Fill in the form</h2>
-            <p className="mt-3 text-muted-foreground">Send your enquiry to us on WhatsApp.</p>
-              <form className="mt-6 space-y-4" onSubmit={(e) => {
+            <p className="mt-3 text-muted-foreground">Leave your details and message, and we'll get in touch.</p>
+            {saved ? <p className="mt-6 rounded-md bg-secondary p-6 font-semibold" role="status">Thank you. Your enquiry has been received.</p> : (
+              <form className="mt-6 space-y-4" onSubmit={async (e) => {
                 e.preventDefault();
+                if (sending) return;
                 const form = new FormData(e.currentTarget);
-                const link = contactWhatsAppUrl({
+                const result = contactSchema.safeParse({
                   name: String(form.get("name") ?? ""),
                   email: String(form.get("email") ?? ""),
                   phone: String(form.get("phone") ?? ""),
                   message: String(form.get("message") ?? ""),
                 });
-                if (!link) {
-                  setError("WhatsApp is temporarily unavailable. Please try again shortly.");
+                if (!result.success) {
+                  setError(result.error.issues[0]?.message ?? "Please check your details.");
                   return;
                 }
                 setError("");
-                window.open(link, "_blank", "noopener,noreferrer");
+                setSending(true);
+                try {
+                  await submitEnquiry({ data: result.data });
+                  setSaved(true);
+                } catch {
+                  setError("We couldn't save your enquiry. Please try again. Your details are still here.");
+                } finally {
+                  setSending(false);
+                }
               }}>
-                <div><Label htmlFor="name">Name</Label><Input id="name" name="name" autoComplete="name" required className="mt-1.5 h-12" /></div>
-                <div><Label htmlFor="email">Email</Label><Input id="email" name="email" autoComplete="email" type="email" required className="mt-1.5 h-12" /></div>
-                <div><Label htmlFor="phone">Phone / WhatsApp number</Label><Input id="phone" name="phone" autoComplete="tel" type="tel" required className="mt-1.5 h-12" /></div>
-                <div><Label htmlFor="msg">Message</Label><Textarea id="msg" name="message" rows={4} className="mt-1.5" /></div>
-                <Button type="submit" variant="cta" size="xl" className="w-full"><MessageCircle className="size-5" />Continue to WhatsApp</Button>
+                <div><Label htmlFor="name">Name</Label><Input id="name" name="name" autoComplete="name" maxLength={100} required className="mt-1.5 h-12" /></div>
+                <div><Label htmlFor="email">Email</Label><Input id="email" name="email" autoComplete="email" maxLength={255} type="email" required className="mt-1.5 h-12" /></div>
+                <div><Label htmlFor="phone">Phone number</Label><Input id="phone" name="phone" autoComplete="tel" maxLength={30} type="tel" required className="mt-1.5 h-12" /></div>
+                <div><Label htmlFor="msg">Message</Label><Textarea id="msg" name="message" maxLength={2000} rows={4} className="mt-1.5" /></div>
+                <Button type="submit" variant="cta" size="xl" disabled={sending} className="w-full"><Send className="size-5" />{sending ? "Sending…" : "Send enquiry"}</Button>
               </form>
+            )}
             {error && <p role="alert" className="mt-4 text-destructive">{error}</p>}
           </div>
         </div>
@@ -67,7 +83,7 @@ function Contact() {
 
       <section className="border-t border-border bg-secondary/40">
         <div className="mx-auto max-w-3xl px-5 py-20">
-          <SectionHeader eyebrow="FAQ" title="Frequently asked questions" text="Can't find your answer? Send it through the form above and we'll reply on WhatsApp." />
+          <SectionHeader eyebrow="FAQ" title="Frequently asked questions" text="Can't find your answer? Send us your question through the form above." />
           <Accordion type="single" collapsible className="mt-12">
             {(faqs ?? []).map((f) => (
               <AccordionItem key={f.q} value={f.q}>
