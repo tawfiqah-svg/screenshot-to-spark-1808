@@ -1,4 +1,5 @@
 # Requested site updates
+- [x] Connect the contact form to the confirmed WhatsApp number and verify the pre-filled details on desktop and mobile.
 - [x] Update Contact to the main Setmore booking page for in-person consultations at four Studios.
 - [x] Standardise branded Studio capitalisation and verify Contact on desktop and mobile.
 - [x] Restore the before/after swipe-through section and add Zubin's Instagram video testimonial with a shorter caption.

@@ -1,3 +1,5 @@
+export const contactWhatsApp = { number: "6588128858" };
+
 const carmenHeadshotAsset = { url: "/images/carmen-headshot.png" };
 const carmenBannerAsset = { url: "/images/carmen-deadlift-banner.png" };
 const cherylHeadshotAsset = { url: "/images/cheryl-headshot.png" };

@@ -20,3 +20,4 @@
 - Keep before/after comparison controls in a dedicated carousel component; clearly label sample imagery until real client photo pairs are supplied to avoid representing placeholders as results.
 - Retry failed route-module downloads with a full page reload, not only router invalidation, because the browser may retain a rejected import from an older deployment.
 - Guard shared content collections and nested lists in every page and shared display; temporarily unavailable exports during updates must not blank the website.
+- Build contact WhatsApp links in a browser-safe helper using shared site data; opening a draft must never be reported as successful delivery.
