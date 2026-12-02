@@ -16,7 +16,6 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
-  const [whatsAppLink, setWhatsAppLink] = useState<string | null>(null);
   const [error, setError] = useState("");
   return (
     <>
@@ -53,7 +52,6 @@ function Contact() {
                   return;
                 }
                 setError("");
-                setWhatsAppLink(link);
                 window.open(link, "_blank", "noopener,noreferrer");
               }}>
                 <div><Label htmlFor="name">Name</Label><Input id="name" name="name" autoComplete="name" required className="mt-1.5 h-12" /></div>
@@ -63,12 +61,6 @@ function Contact() {
                 <Button type="submit" variant="cta" size="xl" className="w-full"><MessageCircle className="size-5" />Continue to WhatsApp</Button>
               </form>
             {error && <p role="alert" className="mt-4 text-destructive">{error}</p>}
-            {whatsAppLink && (
-              <div className="mt-6 space-y-3" role="status">
-                <p className="text-muted-foreground">Your message is ready. Tap Send in WhatsApp to send it to us.</p>
-                <Button asChild variant="outline"><a href={whatsAppLink} target="_blank" rel="noopener noreferrer">Open WhatsApp</a></Button>
-              </div>
-            )}
           </div>
         </div>
       </section>

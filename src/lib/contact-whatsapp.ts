@@ -10,5 +10,5 @@ export function contactWhatsAppUrl(details: { name: string; email: string; phone
     `Phone / WhatsApp number: ${details.phone.trim()}`,
     ...(details.message.trim() ? [`Message: ${details.message.trim()}`] : []),
   ].join("\n");
-  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  return `https://web.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(text)}`;
 }
