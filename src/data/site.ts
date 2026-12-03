@@ -267,7 +267,15 @@ export const groupSupport = [
 
 export const reviewWidget = {
   scriptUrl: "https://cdn.trustindex.io/loader.js?9b54626860ef5251a7563ad8e0c",
+  // Trustindex's 7-day trial has ended, so this widget now renders an
+  // "expired" notice to visitors instead of reviews. It stays hidden until a
+  // working embed code is supplied.
+  enabled: false,
 };
+
+// The business's own Google Maps profile, verified to open at a 5.0 rating.
+export const googleReviewsUrl =
+  "https://www.google.com/maps/place/?q=place_id:ChIJ2z5SK5cZ2jERUE_v3F4469A";
 
 export const reviews = [
   { name: "Sarah L.", rating: 5, text: "Lost 9kg in four months and I've never felt stronger. My trainer made it feel effortless to stay consistent." },

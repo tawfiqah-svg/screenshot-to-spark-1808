@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CtaLink, Reveal, SectionHeader, seo } from "@/components/site/Layout";
 import { LocationsCarousel } from "@/components/site/Carousels";
-import { TrustindexReviews } from "@/components/site/TrustindexReviews";
+import { GoogleReviewsLink } from "@/components/site/GoogleReviewsLink";
 import { TrainerName } from "@/components/site/TrainerName";
 import { brandVideoUrl, homeBenefits, images, locations, privateStudioCount, programs, team } from "@/data/site";
 
@@ -187,7 +187,7 @@ function Home() {
           <Reveal><SectionHeader title="Real transformations from people like you" /></Reveal>
           <CtaLink to="/testimonials">Read other success stories</CtaLink>
         </div>
-        <div className="mt-12"><TrustindexReviews /></div>
+        <div className="mt-12"><GoogleReviewsLink /></div>
       </section>
 
       {/* 7. Locations */}

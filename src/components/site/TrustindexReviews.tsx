@@ -7,7 +7,7 @@ export function TrustindexReviews() {
   const [document, setDocument] = useState<string>();
 
   useEffect(() => {
-    if (!reviewWidget?.scriptUrl) return;
+    if (!reviewWidget?.enabled || !reviewWidget?.scriptUrl) return;
     const receiveHeight = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow) return;
       if (event.data?.type !== "reformd-review-height") return;
@@ -26,6 +26,8 @@ export function TrustindexReviews() {
     </script></body></html>`);
     return () => window.removeEventListener("message", receiveHeight);
   }, []);
+
+  if (!reviewWidget?.enabled) return null;
 
   return (
     <div className="w-full min-w-0" role="region" aria-label="ReFormd Google reviews">

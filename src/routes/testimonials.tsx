@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionHeader, seo } from "@/components/site/Layout";
 import { BeforeAfterCarousel } from "@/components/site/BeforeAfterCarousel";
-import { TrustindexReviews } from "@/components/site/TrustindexReviews";
+import { GoogleReviewsLink } from "@/components/site/GoogleReviewsLink";
 import { Button } from "@/components/ui/button";
 import { images, videoTestimonials } from "@/data/site";
 
@@ -17,7 +17,7 @@ function Testimonials() {
       <section className="mx-auto max-w-7xl px-5 py-24">
         <SectionHeader title="WHAT PEOPLE ARE SAYING" />
         <div className="mt-10">
-          <TrustindexReviews />
+          <GoogleReviewsLink />
         </div>
       </section>
       <section className="bg-secondary py-16 sm:py-24">

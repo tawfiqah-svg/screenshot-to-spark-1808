@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { aboutContent, consultationBooking, images, privateStudioCount, team, transformations } from "@/data/site";
+import { aboutContent, consultationBooking, googleReviewsUrl, images, privateStudioCount, reviewWidget, team, transformations } from "@/data/site";
 
 describe("ReFormd training network", () => {
   it("offers in-person consultations at four Studios", () => {
@@ -186,8 +186,7 @@ describe("Dominick Goh trainer profile", () => {
   });
 });
 
-describe("physique transformations", () => {
-  it("shows the two client pairs with their phase captions", () => {
+describe("physique transformations", () => {  it("shows the two client pairs with their phase captions", () => {
     expect(transformations.map((t) => t.caption)).toEqual([
       "6-Month Muscle Growth Phase",
       "5-Month Muscle Growth Phase",
@@ -198,5 +197,15 @@ describe("physique transformations", () => {
         expect(existsSync(resolve(process.cwd(), "public", url.replace(/^\//, ""))), url).toBe(true);
       }
     }
+  });
+});
+
+describe("Google reviews", () => {
+  it("points visitors at the business's own Google profile", () => {
+    expect(googleReviewsUrl).toBe("https://www.google.com/maps/place/?q=place_id:ChIJ2z5SK5cZ2jERUE_v3F4469A");
+  });
+
+  it("keeps the expired Trustindex embed hidden until a working code arrives", () => {
+    expect(reviewWidget.enabled).toBe(false);
   });
 });
