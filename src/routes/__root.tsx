@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import { SiteHeader, SiteFooter, SocialSidebar } from "@/components/site/Layout";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { googleAdsBootstrap, googleAdsTagSrc } from "@/lib/analytics";
 import { isModuleLoadError } from "@/lib/module-load-error";
 import { Button } from "@/components/ui/button";
 
@@ -98,6 +99,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hind:wght@300;400;500;600;700&display=swap",
       },
+    ],
+    scripts: [
+      { src: googleAdsTagSrc, async: true },
+      { children: googleAdsBootstrap },
     ],
   }),
   shellComponent: RootShell,

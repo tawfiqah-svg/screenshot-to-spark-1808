@@ -11,6 +11,7 @@ import { SectionHeader, seo } from "@/components/site/Layout";
 import { consultationBooking, faqs } from "@/data/site";
 import { contactSchema } from "@/lib/contact-schema";
 import { submitContactEnquiry } from "@/lib/contact.functions";
+import { trackEnquiryConversion } from "@/lib/analytics";
 
 export const Route = createFileRoute("/contact")({
   head: () => seo("Contact & FAQ", "Book a free in-person consultation at one of four ReFormd Studios, send us your details, or read answers to common questions about training with us."),
@@ -63,6 +64,7 @@ function Contact() {
                 try {
                   await submitEnquiry({ data: result.data });
                   setSaved(true);
+                  trackEnquiryConversion();
                 } catch {
                   setError("We couldn't save your enquiry. Please try again. Your details are still here.");
                 } finally {
