@@ -85,6 +85,8 @@
   --cta: oklch(0.55 0.21 25);
   --cta-hover: oklch(0.47 0.2 22);
   --cta-foreground: oklch(0.99 0 0);
+  --whatsapp: oklch(0.723 0.219 149.579);
+  --whatsapp-hover: oklch(0.627 0.194 149.214);
   --ink: oklch(0.15 0.008 60);
   --charcoal: oklch(0.22 0.004 60);
   --charcoal-raised: oklch(0.27 0.005 60);
@@ -116,6 +118,8 @@
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
   --color-cta-foreground: var(--cta-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
   --color-ink: var(--ink);
   --color-charcoal: var(--charcoal);
   --color-ember: var(--ember);
