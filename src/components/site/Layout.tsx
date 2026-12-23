@@ -188,15 +188,14 @@ export function SocialSidebar() {
           <TooltipTrigger asChild>
             <a
               href={`https://wa.me/${contactWhatsApp?.number ?? "6588128858"}`}
-              target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
+              aria-label="Need help? Chat with our team on WhatsApp"
               className="absolute bottom-full right-0 mb-3 flex size-11 items-center justify-center rounded-full bg-whatsapp text-cta-foreground shadow-md transition-colors hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp"
             >
               <MessageCircle className="size-6" aria-hidden="true" />
             </a>
           </TooltipTrigger>
-          <TooltipContent side="left">Chat on WhatsApp</TooltipContent>
+          <TooltipContent side="left" className="max-w-64 text-center">Need help? Chat with our team on WhatsApp</TooltipContent>
         </Tooltip>
       <nav aria-label="Social media" className="flex w-11 flex-col bg-cta text-cta-foreground">
         {(socialLinks ?? []).map(({ label, href }) => {
